@@ -1,0 +1,1632 @@
+<html lang="pt" data-lt-installed="true"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobilidade Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #1A8A4A;
+    --green-light: #E8F7EE;
+    --green-mid: #27AE60;
+    --green-dark: #145C32;
+    --white: #FFFFFF;
+    --gray-50: #F8FAF9;
+    --gray-100: #EEF2F0;
+    --gray-300: #C5D3CB;
+    --gray-500: #6B8073;
+    --gray-800: #1E2D26;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 18px; color: var(--green-dark);
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--green); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-cta {
+    background: var(--green); color: white; border: none;
+    padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #F0FAF4 0%, #FFFFFF 60%);
+    padding: 80px 2rem 100px;
+    text-align: center;
+    max-width: 860px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-light); color: var(--green-dark);
+    padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px); font-weight: 700;
+    color: var(--gray-800); line-height: 1.15; margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p {
+    font-size: clamp(16px, 2vw, 20px); color: var(--gray-500);
+    max-width: 620px; margin: 0 auto 40px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: white; border: none;
+    padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-secondary {
+    background: transparent; color: var(--green-dark);
+    border: 2px solid var(--green); padding: 14px 28px; border-radius: 8px;
+    font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-light); }
+
+  /* PROBLEM */
+  .section { padding: 80px 2rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 13px; font-weight: 600; color: var(--green);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: clamp(24px, 3vw, 38px); font-weight: 700;
+    color: var(--gray-800); margin-bottom: 16px;
+  }
+  .section .subtitle {
+    font-size: 17px; color: var(--gray-500); max-width: 600px; margin-bottom: 48px;
+  }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .problem-card {
+    background: var(--gray-50); border: 1px solid var(--gray-100);
+    border-radius: 12px; padding: 28px;
+  }
+  .problem-card .icon-wrap {
+    width: 44px; height: 44px; background: var(--red-light);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 20px;
+  }
+  .problem-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .problem-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+  /* BENEFITS */
+  .benefits-section { background: var(--green-light); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .benefit-card {
+    background: white; border-radius: 12px; padding: 24px;
+    border: 1px solid rgba(26,138,74,0.15);
+  }
+  .benefit-card .check {
+    width: 36px; height: 36px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px; margin-bottom: 14px;
+  }
+  .benefit-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .benefit-card p { font-size: 13px; color: var(--gray-500); }
+
+  /* HOW IT WORKS */
+  .how-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0; position: relative;
+  }
+  .how-step {
+    padding: 24px; text-align: center; position: relative;
+  }
+  .how-step:not(:last-child)::after {
+    content: '→'; position: absolute; right: -8px; top: 50%;
+    transform: translateY(-50%); color: var(--green); font-size: 20px; font-weight: 700;
+  }
+  .step-num {
+    width: 48px; height: 48px; background: var(--green);
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; margin: 0 auto 12px;
+  }
+  .how-step h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .how-step p { font-size: 12px; color: var(--gray-500); }
+
+  /* MVP DEMO */
+  .demo-section { background: var(--gray-800); color: white; }
+  .demo-section .section-label { color: #6EE7A0; }
+  .demo-section h2 { color: white; }
+  .demo-section .subtitle { color: rgba(255,255,255,0.6); }
+
+  .mvp-shell {
+    max-width: 400px; margin: 0 auto;
+    background: #1E2D26;
+    border-radius: 32px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    border: 6px solid #2A3D33;
+  }
+  .mvp-topbar {
+    background: var(--green-dark);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .mvp-topbar span { font-size: 14px; font-weight: 600; color: white; }
+  .mvp-topbar .back-btn {
+    background: rgba(255,255,255,0.15); border: none; color: white;
+    padding: 4px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    display: none;
+  }
+  .mvp-body { padding: 20px; min-height: 480px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Screen 1 */
+  .field-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .field-input {
+    background: #2A3D33; border: 1px solid #3A5040;
+    border-radius: 8px; padding: 12px; color: white; font-size: 14px;
+    width: 100%; margin-bottom: 16px; font-family: inherit;
+  }
+  .route-options { margin-top: 8px; }
+  .route-card {
+    background: #2A3D33; border: 1px solid #3A5040;
+    border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .route-button {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: #2A3D33;
+    appearance: none;
+    border: 1px solid #3A5040;
+  }
+  .route-button:focus-visible {
+    outline: 2px solid #6EE7A0;
+    outline-offset: 2px;
+  }
+  .route-card:hover { border-color: var(--green); }
+  .route-card.selected {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px rgba(39,174,96,0.2);
+  }
+  .route-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .route-name { font-size: 14px; font-weight: 600; color: white; }
+  .confidence-badge {
+    padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  }
+  .conf-fiavel { background: rgba(26,138,74,0.3); color: #6EE7A0; }
+  .conf-incerto { background: rgba(217,119,6,0.3); color: #FCD34D; }
+  .conf-arriscado { background: rgba(220,38,38,0.3); color: #FCA5A5; }
+  .route-detail { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .flow-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+  }
+  .planner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .planner-field {
+    background: #2A3D33;
+    border: 1px solid #3A5040;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .planner-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .planner-field input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+  }
+  .planner-field input::placeholder {
+    color: rgba(255,255,255,0.35);
+  }
+  .planner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .planner-actions .mvp-btn {
+    width: 100%;
+    margin-top: 0;
+    flex: 1 1 auto;
+  }
+  .planner-results {
+    margin-top: 12px;
+  }
+  .planner-results .flow-note {
+    margin-top: 10px;
+  }
+  .is-hidden {
+    display: none;
+  }
+
+  /* Screen 2 */
+  .map-placeholder {
+    background: #2A3D33; border-radius: 12px; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; position: relative; overflow: hidden;
+  }
+  .map-route {
+    position: absolute; left: 40px; right: 40px; top: 50%;
+    height: 3px; background: linear-gradient(90deg, var(--green), #6EE7A0);
+    border-radius: 2px;
+  }
+  .map-dot {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green); border: 2px solid white;
+  }
+  .map-dot.start { left: 30px; top: 50%; transform: translateY(-50%); }
+  .map-dot.end { right: 30px; top: 50%; transform: translateY(-50%); }
+  .progress-info {
+    background: #2A3D33; border-radius: 10px; padding: 14px; margin-bottom: 14px;
+  }
+  .progress-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .progress-bar-bg { background: #3A5040; border-radius: 4px; height: 6px; }
+  .progress-bar-fill { background: var(--green); height: 6px; border-radius: 4px; width: 40%; }
+  .status-ok {
+    background: rgba(26,138,74,0.2); border: 1px solid rgba(26,138,74,0.4);
+    border-radius: 8px; padding: 12px; text-align: center;
+    font-size: 13px; color: #6EE7A0; font-weight: 600;
+  }
+
+  /* Screen 3 */
+  .alert-box {
+    background: rgba(217,119,6,0.15); border: 1px solid rgba(217,119,6,0.4);
+    border-radius: 10px; padding: 16px; margin-bottom: 16px;
+  }
+  .alert-title { font-size: 13px; font-weight: 700; color: #FCD34D; margin-bottom: 6px; }
+  .alert-text { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .alt-card {
+    background: #2A3D33; border: 1px solid var(--green);
+    border-radius: 10px; padding: 14px; margin-bottom: 14px;
+  }
+  .alt-title { font-size: 13px; font-weight: 600; color: white; margin-bottom: 10px; }
+  .alt-row { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .alt-row span:last-child { color: white; font-weight: 500; }
+
+  /* Screen 4 */
+  .choice-card {
+    border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .choice-wait {
+    background: #2A3D33; border: 1px solid #3A5040;
+  }
+  .choice-wait:hover { border-color: #FCD34D; }
+  .choice-accept {
+    background: rgba(26,138,74,0.15); border: 2px solid var(--green);
+  }
+  .choice-accept:hover { background: rgba(26,138,74,0.25); }
+  .choice-title { font-size: 14px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .choice-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .choice-meta { margin-top: 8px; display: flex; gap: 12px; }
+  .meta-item { font-size: 11px; background: rgba(255,255,255,0.08); padding: 3px 8px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+
+  /* Screen 5 */
+  .confirm-icon {
+    width: 64px; height: 64px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 16px;
+  }
+  .confirm-title { font-size: 18px; font-weight: 700; color: white; text-align: center; margin-bottom: 8px; }
+  .confirm-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; }
+  .confirm-detail {
+    background: #2A3D33; border-radius: 10px; padding: 14px; margin-bottom: 14px;
+  }
+  .confirm-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .confirm-row:last-child { border-bottom: none; }
+  .confirm-row span:first-child { color: rgba(255,255,255,0.5); }
+  .confirm-row span:last-child { color: white; font-weight: 500; }
+
+  /* Shared button */
+  .mvp-btn {
+    display: block; width: 100%; background: var(--green); color: white;
+    border: none; border-radius: 10px; padding: 14px;
+    font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px;
+    font-family: inherit; transition: background 0.2s;
+  }
+  .mvp-btn:hover { background: var(--green-dark); }
+  .mvp-btn.secondary {
+    background: transparent; border: 1px solid #3A5040; color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-800); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 32px 2rem;
+    font-size: 13px;
+  }
+  footer strong { color: white; }
+
+  @media (max-width: 600px) {
+    .how-step:not(:last-child)::after { display: none; }
+    .how-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<style type="text/css">.lf-progress {
+  -webkit-appearance: none;
+  -moz-apperance: none;
+  width: 100%;
+  /* margin: 0 10px; */
+  height: 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.lf-progress:focus {
+  outline: none;
+  border: none;
+}
+.lf-progress::-moz-range-track {
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+.lf-progress::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress::-moz-range-thumb {
+  -moz-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress::-ms-track {
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+.lf-progress::-ms-fill-lower {
+  background: #ccc;
+  border-radius: 3px;
+}
+.lf-progress::-ms-fill-upper {
+  background: #ccc;
+  border-radius: 3px;
+}
+.lf-progress::-ms-thumb {
+  border: 0;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress:focus::-ms-fill-lower {
+  background: #ccc;
+}
+.lf-progress:focus::-ms-fill-upper {
+  background: #ccc;
+}
+.lf-player-container :focus {
+  outline: 0;
+}
+.lf-popover {
+  position: relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s cubic-bezier(0.75, -0.02, 0.2, 0.97);
+}
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+.lf-player-btn-container {
+  display: flex;
+  align-items: center;
+}
+.lf-player-btn {
+  cursor: pointer;
+  fill: #999;
+  width: 14px;
+}
+
+.lf-player-btn.active {
+  fill: #555;
+}
+
+.lf-popover {
+  position: relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  background-color: #ffffff;
+  opacity: 1;
+
+  transform: translate(0, -10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s cubic-bezier(0.75, -0.02, 0.2, 0.97);
+  padding: 10px;
+}
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+.lf-arrow {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  bottom: -9px;
+  border-style: solid;
+  border-width: 10px 10px 0px 10px;
+}
+
+.lf-left-align,
+.lf-left-align .lfarrow {
+  left: 0;
+  right: unset;
+}
+
+.lf-right-align,
+.lf-right-align .lf-arrow {
+  right: 0;
+  left: unset;
+}
+
+.lf-text-input {
+  border: 1px #ccc solid;
+  border-radius: 5px;
+  padding: 3px;
+  width: 60px;
+  margin: 0;
+}
+
+.lf-color-picker {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 90px;
+}
+
+.lf-color-selectors {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lf-color-component {
+  display: flex;
+  flex-direction: row;
+  font-size: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.lf-color-component strong {
+  width: 40px;
+}
+
+.lf-color-component input[type='range'] {
+  margin: 0 0 0 10px;
+}
+
+.lf-color-component input[type='number'] {
+  width: 50px;
+  margin: 0 0 0 10px;
+}
+
+.lf-color-preview {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 5px;
+}
+
+.lf-preview {
+  height: 60px;
+  width: 60px;
+}
+
+.lf-popover-snapshot {
+  width: 150px;
+}
+.lf-popover-snapshot h5 {
+  margin: 5px 0 10px 0;
+  font-size: 0.75rem;
+}
+.lf-popover-snapshot a {
+  display: block;
+  text-decoration: none;
+}
+.lf-popover-snapshot a:before {
+  content: '⥼';
+  margin-right: 5px;
+}
+.lf-popover-snapshot .lf-note {
+  display: block;
+  margin-top: 10px;
+  color: #999;
+}
+.lf-player-controls > div {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+.lf-player-controls > div:first-child {
+  margin-left: 0px;
+}
+.lf-player-controls > div:last-child {
+  margin-right: 0px;
+}
+</style><style type="text/css">.lf-progress {
+  -webkit-appearance: none;
+  -moz-apperance: none;
+  width: 100%;
+  /* margin: 0 10px; */
+  height: 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.lf-progress:focus {
+  outline: none;
+  border: none;
+}
+.lf-progress::-moz-range-track {
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+.lf-progress::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress::-moz-range-thumb {
+  -moz-appearance: none !important;
+  height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress::-ms-track {
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+.lf-progress::-ms-fill-lower {
+  background: #ccc;
+  border-radius: 3px;
+}
+.lf-progress::-ms-fill-upper {
+  background: #ccc;
+  border-radius: 3px;
+}
+.lf-progress::-ms-thumb {
+  border: 0;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #0fccce;
+  cursor: pointer;
+}
+.lf-progress:focus::-ms-fill-lower {
+  background: #ccc;
+}
+.lf-progress:focus::-ms-fill-upper {
+  background: #ccc;
+}
+.lf-player-container :focus {
+  outline: 0;
+}
+.lf-popover {
+  position: relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s cubic-bezier(0.75, -0.02, 0.2, 0.97);
+}
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+.lf-player-btn-container {
+  display: flex;
+  align-items: center;
+}
+.lf-player-btn {
+  cursor: pointer;
+  fill: #999;
+  width: 14px;
+}
+
+.lf-player-btn.active {
+  fill: #555;
+}
+
+.lf-popover {
+  position: relative;
+}
+
+.lf-popover-content {
+  display: inline-block;
+  position: absolute;
+  background-color: #ffffff;
+  opacity: 1;
+
+  transform: translate(0, -10px);
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  transition: all 0.3s cubic-bezier(0.75, -0.02, 0.2, 0.97);
+  padding: 10px;
+}
+
+.lf-popover-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 0px);
+}
+
+.lf-arrow {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  bottom: -9px;
+  border-style: solid;
+  border-width: 10px 10px 0px 10px;
+}
+
+.lf-left-align,
+.lf-left-align .lfarrow {
+  left: 0;
+  right: unset;
+}
+
+.lf-right-align,
+.lf-right-align .lf-arrow {
+  right: 0;
+  left: unset;
+}
+
+.lf-text-input {
+  border: 1px #ccc solid;
+  border-radius: 5px;
+  padding: 3px;
+  width: 60px;
+  margin: 0;
+}
+
+.lf-color-picker {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 90px;
+}
+
+.lf-color-selectors {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lf-color-component {
+  display: flex;
+  flex-direction: row;
+  font-size: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.lf-color-component strong {
+  width: 40px;
+}
+
+.lf-color-component input[type='range'] {
+  margin: 0 0 0 10px;
+}
+
+.lf-color-component input[type='number'] {
+  width: 50px;
+  margin: 0 0 0 10px;
+}
+
+.lf-color-preview {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 5px;
+}
+
+.lf-preview {
+  height: 60px;
+  width: 60px;
+}
+
+.lf-popover-snapshot {
+  width: 150px;
+}
+.lf-popover-snapshot h5 {
+  margin: 5px 0 10px 0;
+  font-size: 0.75rem;
+}
+.lf-popover-snapshot a {
+  display: block;
+  text-decoration: none;
+}
+.lf-popover-snapshot a:before {
+  content: '⥼';
+  margin-right: 5px;
+}
+.lf-popover-snapshot .lf-note {
+  display: block;
+  margin-top: 10px;
+  color: #999;
+}
+.lf-player-controls > div {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+.lf-player-controls > div:first-child {
+  margin-left: 0px;
+}
+.lf-player-controls > div:last-child {
+  margin-right: 0px;
+}
+</style></head>
+<body data-new-gr-c-s-check-loaded="14.1292.0" data-gr-ext-installed="">
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
+      </svg>
+    </div>
+    Mobilidade Inteligente
+  </a>
+  <a href="#demo" class="nav-cta">Tentar demo</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path></svg>
+      Mobilidade para as periferias
+    </div>
+    <h1>Chegue a horas, mesmo quando o<br><span>autocarro falha.</span></h1>
+    <p>Para quem vive na periferia e lida com a incerteza diária dos transportes públicos — saiba antes de sair se a sua viagem é fiável, e receba alternativas garantidas se algo correr mal.</p>
+    <div class="hero-btns">
+      <a href="#demo" class="btn-primary">Tentar a versão demo →</a>
+      <a href="#como-funciona" class="btn-secondary">Como funciona</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">O problema</div>
+    <h2>Quando o transporte falha, o custo é sempre seu</h2>
+    <p class="subtitle">Quem vive nas periferias enfrenta um ciclo impossível: autocarros que não aparecem, TVDE que não para de subir de preço e zero alternativas fiáveis.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon-wrap">⚠️</div>
+        <h3>Desertos de mobilidade</h3>
+        <p>Nas periferias, o autocarro é raro e pouco fiável. Os centros urbanos têm opções; as zonas periféricas, não.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon-wrap">💸</div>
+        <h3>TVDE a preços inflacionados</h3>
+        <p>Quando o autocarro falha, a alternativa é o TVDE — mas preços dinâmicos transformam uma emergência num custo mensal imprevisível.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon-wrap">❓</div>
+        <h3>Incerteza constante</h3>
+        <p>Não saber se o autocarro vai mesmo aparecer gera ansiedade e obriga a ter sempre um plano alternativo — geralmente o carro próprio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits-section">
+  <div class="section-inner">
+    <div class="section-label">A solução</div>
+    <h2>Mobilidade Inteligente garante-lhe a viagem</h2>
+    <p class="subtitle">Combinamos todos os modos de transporte disponíveis e gerimos as falhas por si — com preços justos e sem surpresas.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="check">✓</div>
+        <h3>Sabe antes de sair</h3>
+        <p>Consulte o nível de confiança da sua viagem na véspera. Fiável, Incerto ou Arriscado — sem surpresas.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="check">✓</div>
+        <h3>Alternativa garantida</h3>
+        <p>Se o autocarro falhar, recebe imediatamente uma alternativa (TVDE partilhado) a um preço controlado.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="check">✓</div>
+        <h3>Preços justos, sempre</h3>
+        <p>Chega gastando apenas +2€ em vez dos 12€ que pagaria num TVDE de emergência sem comparação.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="check">✓</div>
+        <h3>Um clique resolve tudo</h3>
+        <p>Aceite a alternativa com um toque. O TVDE é reservado automaticamente. Chegue a horas sem stress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="como-funciona">
+  <div class="section-inner">
+    <div class="section-label">Como funciona</div>
+    <h2>5 ecrãs que mudam a sua viagem</h2>
+    <p class="subtitle">Do planeamento à confirmação — tudo em segundos.</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="step-num">1</div>
+        <h3>Planeie</h3>
+        <p>Introduza origem, destino e hora</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">2</div>
+        <h3>Monitorize</h3>
+        <p>Acompanhe a viagem em tempo real</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">3</div>
+        <h3>Alerta</h3>
+        <p>Notificação se houver atraso</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">4</div>
+        <h3>Decida</h3>
+        <p>Aguardar ou aceitar alternativa</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">5</div>
+        <h3>Confirmado</h3>
+        <p>TVDE reservado, chegada garantida</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MVP DEMO -->
+<section class="section demo-section" id="demo">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 40px;">
+      <div class="section-label">Demo interativa</div>
+      <h2>Experimente o fluxo completo</h2>
+      <p class="subtitle">Simule uma viagem real — da periferia de Coimbra ao centro.</p>
+    </div>
+
+    <div class="mvp-shell">
+      <div class="mvp-topbar">
+        <button class="back-btn" id="backBtn" onclick="goBack()" style="display: none;" fdprocessedid="ote7d">← Voltar</button>
+        <span id="screenTitle">Planeamento</span>
+        <span style="font-size:11px; color:rgba(255,255,255,0.5)" id="screenCounter">1 / 5</span>
+      </div>
+      <div class="mvp-body">
+
+        <!-- SCREEN 1: Planeamento -->
+        <div class="screen active" id="screen1">
+          <div style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:14px;">Escolha um meio e veja o fluxo completo da viagem</div>
+          <div class="planner-grid">
+            <div class="planner-field">
+              <label for="originInput">Ponto de partida</label>
+              <input id="originInput" type="text" value="Eiras, Coimbra" placeholder="Ex.: Solum, Coimbra">
+            </div>
+            <div class="planner-field">
+              <label for="destinationInput">Destino</label>
+              <input id="destinationInput" type="text" value="Universidade de Coimbra - Polo II" placeholder="Ex.: Polo I da UC">
+            </div>
+            <div class="planner-field">
+              <label for="arrivalInput">Horário de chegada</label>
+              <input id="arrivalInput" type="time" value="09:00">
+            </div>
+          </div>
+          <div class="planner-actions">
+            <button class="mvp-btn" type="button" onclick="renderPlannerRoutes()">Buscar opcoes</button>
+          </div>
+          <div class="route-options planner-results is-hidden" id="routeOptions"></div>
+          <div class="flow-note is-hidden" id="routeOptionsNote">As opções abaixo simulam linhas urbanas de Coimbra que passam pelos Polos I e II da Universidade.</div>
+        </div>
+
+        <!-- SCREEN 2: Monitorização -->
+        <div class="screen" id="screen2">
+          <div style="font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:14px;" id="screen2Mode">🚌 Autocarro 5C · em curso</div>
+          <div class="map-placeholder">
+            <div class="map-route"></div>
+            <div class="map-dot start"></div>
+            <div class="map-dot end"></div>
+            <span id="screen2MapLabel" style="font-size:11px; color:rgba(255,255,255,0.3); position:absolute; bottom:10px; left:50%; transform:translateX(-50%);">Eiras → Universidade</span>
+          </div>
+          <div class="progress-info">
+            <div class="progress-label" id="screen2ProgressLabel">Progresso da viagem</div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.4); margin-top:6px;">
+              <span id="screen2ProgressLeft">Paragem atual: Celas</span><span id="screen2ProgressRight">Chegada est.: 08:58</span>
+            </div>
+          </div>
+          <div class="status-ok" id="screen2Status">✓ Viagem dentro do previsto</div>
+          <button class="mvp-btn" id="screen2Action" onclick="goTo(3)" style="margin-top:16px;">Simular ocorrência →</button>
+        </div>
+
+        <!-- SCREEN 3: Alerta -->
+        <div class="screen" id="screen3">
+          <div class="alert-box">
+            <div class="alert-title" id="screen3AlertTitle">⚠️ Atraso detetado</div>
+            <div class="alert-text" id="screen3AlertText">O seu autocarro 5C atrasou-se 15 min devido a congestionamento em Celas. Chegada prevista revisada: <strong style="color:#FCD34D">09:15</strong> — vai chegar atrasado.</div>
+          </div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:10px;" id="screen3AltLabel">Alternativa sugerida:</div>
+          <div class="alt-card">
+            <div class="alt-title" id="screen3AltTitle">🚗 TVDE partilhado (1 lugar livre)</div>
+            <div class="alt-row"><span id="screen3AltRow1Label">Chegada prevista</span><span id="screen3AltRow1Value">08:51 ✓</span></div>
+            <div class="alt-row"><span id="screen3AltRow2Label">Custo adicional</span><span id="screen3AltRow2Value">+€2,00</span></div>
+            <div class="alt-row"><span id="screen3AltRow3Label">Custo total</span><span id="screen3AltRow3Value">€3,60</span></div>
+            <div class="alt-row"><span id="screen3AltRow4Label">Poupança vs TVDE normal</span><span id="screen3AltRow4Value" style="color:#6EE7A0">-€6,20</span></div>
+          </div>
+          <button class="mvp-btn" id="screen3Action" onclick="goTo(4)">Ver opções de decisão →</button>
+        </div>
+
+        <!-- SCREEN 4: Decisão -->
+        <div class="screen" id="screen4">
+          <div style="font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:16px;" id="screen4Prompt">O que prefere fazer?</div>
+          <div class="choice-card choice-wait" onclick="chooseOutcome('wait')">
+            <div class="choice-title" id="screen4WaitTitle">⏳ Aguardar o autocarro</div>
+            <div class="choice-sub" id="screen4WaitSub">Vai chegar com 15 min de atraso</div>
+            <div class="choice-meta">
+              <span class="meta-item" id="screen4WaitMeta1">Chegada: 09:15</span>
+              <span class="meta-item" id="screen4WaitMeta2">Custo: €1,60</span>
+              <span class="meta-item" id="screen4WaitMeta3" style="color:#FCA5A5">Atrasado</span>
+            </div>
+          </div>
+          <div class="choice-card choice-accept" onclick="chooseOutcome('accept')">
+            <div class="choice-title" id="screen4AcceptTitle">🚗 Aceitar alternativa (TVDE partilhado)</div>
+            <div class="choice-sub" id="screen4AcceptSub">Chegada garantida antes do horário</div>
+            <div class="choice-meta">
+              <span class="meta-item" id="screen4AcceptMeta1">Chegada: 08:51</span>
+              <span class="meta-item" id="screen4AcceptMeta2">Total: €3,60</span>
+              <span class="meta-item" id="screen4AcceptMeta3" style="color:#6EE7A0">A horas ✓</span>
+            </div>
+          </div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.3); text-align:center; margin-top:10px;" id="screen4Hint">Toque numa opção para selecionar</div>
+        </div>
+
+        <!-- SCREEN 5: Confirmação -->
+        <div class="screen" id="screen5">
+          <div class="confirm-icon" id="screen5Icon">✓</div>
+          <div class="confirm-title" id="screen5Title">Alternativa confirmada!</div>
+          <div class="confirm-sub" id="screen5Sub">O seu TVDE está a caminho. Chegada ao veículo em 3 minutos.</div>
+          <div class="confirm-detail">
+            <div class="confirm-row"><span id="screen5Row1Label">Condutor</span><span id="screen5Row1Value">António S. ⭐ 4.9</span></div>
+            <div class="confirm-row"><span id="screen5Row2Label">Veículo</span><span id="screen5Row2Value">Toyota Yaris · 48-AB-12</span></div>
+            <div class="confirm-row"><span id="screen5Row3Label">Chegada est.</span><span id="screen5Row3Value">08:51</span></div>
+            <div class="confirm-row"><span id="screen5Row4Label">Custo adicional</span><span id="screen5Row4Value">€2,00</span></div>
+            <div class="confirm-row"><span id="screen5Row5Label">Pagamento</span><span id="screen5Row5Value">MBWay ou cartão</span></div>
+          </div>
+          <div id="screen5Savings" style="background:rgba(26,138,74,0.15); border:1px solid rgba(26,138,74,0.4); border-radius:8px; padding:12px; text-align:center; font-size:12px; color:#6EE7A0; margin-bottom:14px;">
+            Poupou €6,20 vs TVDE de emergência normal
+          </div>
+          <button class="mvp-btn" id="screen5Action" onclick="restartDemo()">Recomeçar demo →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Mobilidade Inteligente</strong> · Processos de Gestão e Inovação · Universidade de Coimbra 2026</p>
+  <p style="margin-top:6px;">Beatriz Lucena · Cristiana Mortágua · Larissa Barreto</p>
+</footer>
+
+<script>
+  let currentScreen = 1;
+  let currentFlow = 'bus';
+  let currentOutcome = 'accept';
+  let transitCatalogCache = null;
+  const totalScreens = 5;
+  const titles = ['Planeamento', 'Monitorização', 'Alerta', 'Decisão', 'Confirmação'];
+  const transitCatalogFallback = {
+    source: 'Fallback local',
+    lines: [
+      {
+        id: '5C',
+        flow: 'bus',
+        label: 'Autocarro',
+        serves: ['polo2'],
+        stops: ['Celas', 'Polo II', 'Universidade de Coimbra'],
+        baseDurationMin: 33,
+        peakExtraMin: 7,
+        walkMin: 0,
+        price: 1.6,
+        badgeOffPeak: '● Fiavel',
+        badgePeak: '◉ Incerto',
+      },
+      {
+        id: '7',
+        flow: 'multimodal',
+        label: 'Percurso multimodal',
+        serves: ['polo1'],
+        stops: ['Solum', 'Polo I', 'Alta', 'Universidade de Coimbra'],
+        baseDurationMin: 30,
+        peakExtraMin: 6,
+        walkMin: 8,
+        price: 1.6,
+        badgeOffPeak: '◉ Equilibrado',
+        badgePeak: '◉ Equilibrado',
+      },
+      {
+        id: '34',
+        flow: 'tvde',
+        label: 'Ligacao direta',
+        serves: ['polo1', 'polo2'],
+        stops: ['Eixo Central', 'Polo I', 'Polo II', 'Universidade de Coimbra'],
+        baseDurationMin: 22,
+        peakExtraMin: 6,
+        walkMin: 0,
+        price: 1.6,
+        badgeOffPeak: '● Direto',
+        badgePeak: '◉ Prioritario',
+      },
+    ],
+  };
+
+  function normalizeText(value) {
+    return (value || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function parseArrivalHour(arrival) {
+    const hourText = (arrival || '09:00').split(':')[0];
+    const hour = Number.parseInt(hourText, 10);
+    return Number.isFinite(hour) ? hour : 9;
+  }
+
+  function isPeakHour(arrival) {
+    const hour = parseArrivalHour(arrival);
+    return (hour >= 7 && hour <= 9) || (hour >= 17 && hour <= 19);
+  }
+
+  function detectCampusFocus(origin, destination) {
+    const search = normalizeText(origin + ' ' + destination);
+    const hasPoloII = /polo\s*ii\b/.test(search);
+    const hasPoloI = /polo\s*i\b/.test(search) && !hasPoloII;
+    if (hasPoloI && hasPoloII) return 'both';
+    if (hasPoloI) return 'polo1';
+    if (hasPoloII) return 'polo2';
+    return 'both';
+  }
+
+  function campusSegment(campusFocus) {
+    if (campusFocus === 'polo1') return 'Polo I';
+    if (campusFocus === 'polo2') return 'Polo II';
+    return 'Polos I/II';
+  }
+
+  function formatPrice(value) {
+    const number = Number(value);
+    const safeValue = Number.isFinite(number) ? number : 1.6;
+    return safeValue.toFixed(2).replace('.', ',');
+  }
+
+  function resolveBadgeClass(badgeText) {
+    const normalized = normalizeText(badgeText);
+    if (normalized.includes('incerto') || normalized.includes('equilibrado')) return 'conf-incerto';
+    if (normalized.includes('risco')) return 'conf-arriscado';
+    return 'conf-fiavel';
+  }
+
+  async function getTransitCatalog() {
+    if (transitCatalogCache) return transitCatalogCache;
+    try {
+      const response = await fetch('coimbra_transit_data.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('catalog unavailable');
+      const catalog = await response.json();
+      if (!catalog || !Array.isArray(catalog.lines) || catalog.lines.length === 0) {
+        throw new Error('invalid catalog');
+      }
+      transitCatalogCache = catalog;
+      return transitCatalogCache;
+    } catch (error) {
+      transitCatalogCache = transitCatalogFallback;
+      return transitCatalogCache;
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function buildPlannerRoutes(origin, destination, arrival, catalog) {
+    const peak = isPeakHour(arrival);
+    const focus = detectCampusFocus(origin, destination);
+    const segment = campusSegment(focus);
+    const terminal = focus === 'both' ? 'Universidade de Coimbra' : destination;
+
+    const availableLines = Array.isArray(catalog?.lines) ? catalog.lines : [];
+    const compatibleLines = availableLines.filter(line => {
+      const serves = Array.isArray(line.serves) ? line.serves : [];
+      if (focus === 'both') return serves.includes('polo1') || serves.includes('polo2') || serves.includes('both');
+      return serves.includes(focus) || serves.includes('both');
+    });
+
+    const selectedLines = compatibleLines.length > 0 ? compatibleLines : availableLines;
+
+    function mapLineToRoute(line) {
+      const stops = Array.isArray(line.stops) ? line.stops : [];
+      const baseDuration = Number(line.baseDurationMin) || 30;
+      const peakExtra = peak ? (Number(line.peakExtraMin) || 0) : 0;
+      const walkDuration = Number(line.walkMin) || 0;
+      const totalDuration = baseDuration + peakExtra;
+      const icon = line.flow === 'multimodal' ? '🚶 + 🚌' : '🚌';
+      const effectiveFlow = line.flow || 'bus';
+      const badgeText = peak ? (line.badgePeak || line.badgeOffPeak || '◉ Incerto') : (line.badgeOffPeak || '● Fiavel');
+      const routeSegment = stops.length > 0 ? stops.join(' → ') : segment;
+      const routeSegmentNormalized = normalizeText(routeSegment);
+      const terminalNormalized = normalizeText(terminal);
+      const focusedCampusInSegment = focus !== 'both' && routeSegmentNormalized.includes(normalizeText(campusSegment(focus)));
+      const routePath = (terminalNormalized && routeSegmentNormalized.includes(terminalNormalized)) || focusedCampusInSegment
+        ? `${origin} → ${routeSegment}`
+        : `${origin} → ${routeSegment} → ${terminal}`;
+      const walkText = walkDuration > 0 ? `${walkDuration} min a pe + ` : '';
+
+      return {
+        key: String(line.id || effectiveFlow).toLowerCase(),
+        flow: effectiveFlow,
+        name: `${icon} ${line.id || 'Linha'} ${line.label || 'Urbano'} via ${segment}`,
+        badge: badgeText,
+        badgeClass: resolveBadgeClass(badgeText),
+        detail: `${routePath} · ${walkText}${totalDuration} min · €${formatPrice(line.price)}`,
+      };
+    }
+
+    const primaryOptions = selectedLines
+      .filter(line => (line.flow || 'bus') !== 'tvde')
+      .slice(0, 2)
+      .map(mapLineToRoute);
+
+    const tvdeTemplate = selectedLines.find(line => (line.flow || 'bus') === 'tvde')
+      || availableLines.find(line => (line.flow || 'bus') === 'tvde')
+      || {
+        id: 'TVDE',
+        flow: 'tvde',
+        baseDurationMin: 20,
+        peakExtraMin: 8,
+      };
+
+    const tvdeDuration = (Number(tvdeTemplate.baseDurationMin) || 20) + (peak ? (Number(tvdeTemplate.peakExtraMin) || 0) : 0);
+    const tvdePrice = peak ? 4.2 : 3.6;
+    const tvdeOption = {
+      key: 'tvde-partilhado',
+      flow: 'tvde',
+      name: '🚗 TVDE partilhado',
+      badge: peak ? '◉ Alta procura' : '● Disponivel',
+      badgeClass: peak ? 'conf-incerto' : 'conf-fiavel',
+      detail: `${origin} → ${terminal} · ${tvdeDuration} min · €${formatPrice(tvdePrice)}`,
+    };
+
+    return [...primaryOptions, tvdeOption];
+  }
+
+  const flows = {
+    bus: {
+      mode: '🚌 Autocarro 5C · em curso',
+      mapLabel: 'Eiras → Universidade',
+      progressLabel: 'Progresso da viagem',
+      progressLeft: 'Paragem atual: Celas',
+      progressRight: 'Chegada est.: 08:58',
+      status: '✓ Viagem dentro do previsto',
+      action2: 'Simular atraso →',
+      alertTitle: '⚠️ Atraso detetado',
+      alertText: 'O seu autocarro 5C atrasou-se 15 min devido a congestionamento em Celas. Chegada prevista revisada: 09:15 — vai chegar atrasado.',
+      altLabel: 'Alternativa sugerida:',
+      altTitle: '🚗 TVDE partilhado (1 lugar livre)',
+      altRows: [
+        ['Chegada prevista', '08:51 ✓'],
+        ['Custo adicional', '+€2,00'],
+        ['Custo total', '€3,60'],
+        ['Poupança vs TVDE normal', '-€6,20'],
+      ],
+      action3: 'Ver opções de decisão →',
+      prompt: 'O que prefere fazer?',
+      wait: {
+        title: '⏳ Aguardar o autocarro',
+        sub: 'Vai chegar com 15 min de atraso',
+        meta: ['Chegada: 09:15', 'Custo: €1,60', 'Atrasado'],
+      },
+      accept: {
+        title: '🚗 Aceitar alternativa (TVDE partilhado)',
+        sub: 'Chegada garantida antes do horário',
+        meta: ['Chegada: 08:51', 'Total: €3,60', 'A horas ✓'],
+      },
+      outcomes: {
+        wait: {
+          icon: '⏳',
+          title: 'Autocarro mantido',
+          sub: 'O fluxo continua com 15 min de atraso.',
+          rows: [
+            ['Meio', 'Autocarro 5C'],
+            ['Estado', 'Aguardar'],
+            ['Chegada est.', '09:15'],
+            ['Custo', '€1,60'],
+            ['Próximo passo', 'Atualizar agenda'],
+          ],
+          savings: 'Sem custo extra, mas com atraso.',
+          action: 'Recomeçar demo →',
+        },
+        accept: {
+          icon: '✓',
+          title: 'Alternativa confirmada!',
+          sub: 'O TVDE partilhado foi reservado e chega antes do horário.',
+          rows: [
+            ['Condutor', 'António S. ⭐ 4.9'],
+            ['Veículo', 'Toyota Yaris · 48-AB-12'],
+            ['Chegada est.', '08:51'],
+            ['Custo adicional', '€2,00'],
+            ['Pagamento', 'MBWay ou cartão'],
+          ],
+          savings: 'Poupou €6,20 vs TVDE de emergência normal',
+          action: 'Recomeçar demo →',
+        },
+      },
+    },
+    multimodal: {
+      mode: '🚶 + 🚌 Percurso multimodal · em curso',
+      mapLabel: 'Eiras → Estação → Universidade',
+      progressLabel: 'Ligação em andamento',
+      progressLeft: 'Troço a pé: 8 min',
+      progressRight: 'Chegada est.: 09:02',
+      status: '✓ Troca sincronizada',
+      action2: 'Simular falha na ligação →',
+      alertTitle: '⚠️ Ligação em risco',
+      alertText: 'A chegada do autocarro pode comprometer a caminhada de ligação. O sistema sugere rever a sequência para não perder a aula.',
+      altLabel: 'Fluxo sugerido:',
+      altTitle: '🚶 8 min a pé + 🚌 Autocarro 5C',
+      altRows: [
+        ['Tempo total', '32 min'],
+        ['Custo', '€1,60'],
+        ['Margem de segurança', '7 min'],
+        ['Plano B', 'TVDE partilhado'],
+      ],
+      action3: 'Ver decisão da troca →',
+      prompt: 'Quer manter a ligação multimodal ou mudar de meio?',
+      wait: {
+        title: '🚶 Manter percurso multimodal',
+        sub: 'Segue com a ligação a pé e o autocarro sincronizado.',
+        meta: ['Chegada: 09:02', 'Custo: €1,60', 'Equilibrado'],
+      },
+      accept: {
+        title: '🚗 Trocar para TVDE partilhado',
+        sub: 'Mantém a chegada antes da aula com menos risco.',
+        meta: ['Chegada: 08:54', 'Total: €3,60', 'A horas ✓'],
+      },
+      outcomes: {
+        wait: {
+          icon: '🚶',
+          title: 'Percurso multimodal confirmado',
+          sub: 'A caminhada e o autocarro ficaram sincronizados.',
+          rows: [
+            ['Meio', '8 min a pé + Autocarro 5C'],
+            ['Chegada est.', '09:02'],
+            ['Risco', 'Controlado'],
+            ['Custo', '€1,60'],
+            ['Estado', 'Sem alteração'],
+          ],
+          savings: 'Mantém o plano mais barato.',
+          action: 'Recomeçar demo →',
+        },
+        accept: {
+          icon: '✓',
+          title: 'Alternativa confirmada!',
+          sub: 'A troca para TVDE partilhado foi feita com sucesso.',
+          rows: [
+            ['Condutor', 'Rita M. ⭐ 4.8'],
+            ['Veículo', 'Renault Clio · 72-XY-09'],
+            ['Chegada est.', '08:54'],
+            ['Custo adicional', '€2,00'],
+            ['Pagamento', 'MBWay ou cartão'],
+          ],
+          savings: 'Evita perder a aula por causa da ligação.',
+          action: 'Recomeçar demo →',
+        },
+      },
+    },
+    tvde: {
+      mode: '🚌 Linha 34 · ligação direta',
+      mapLabel: 'Santa Clara → Polo I → Polo II → Universidade',
+      progressLabel: 'Progresso da ligação direta',
+      progressLeft: 'Paragem atual: Polo I',
+      progressRight: 'Chegada est.: 08:52',
+      status: '✓ Ligação confirmada',
+      action2: 'Passar para a decisão →',
+      alertTitle: '✅ Ligação sem incidentes',
+      alertText: 'A linha 34 segue confirmada e liga Santa Clara aos Polos I e II antes de chegar à Universidade.',
+      altLabel: 'Fluxo direto:',
+      altTitle: 'Ligação ativa',
+      altRows: [
+        ['Modo', 'Autocarro 34'],
+        ['Estado', 'Ligação direta'],
+        ['Flexibilidade', 'Chegada imediata'],
+        ['Apoio', 'Tarifa urbana'],
+      ],
+      action3: 'Comparar ou confirmar →',
+      prompt: 'Quer confirmar a ligação ou voltar a comparar alternativas?',
+      wait: {
+        title: '↩️ Voltar a comparar',
+        sub: 'Reabre as opções de mobilidade disponíveis.',
+        meta: ['Sem custo extra', 'Pode alterar', '3 alternativas'],
+      },
+      accept: {
+        title: '🚌 Confirmar linha 34',
+        sub: 'Ligação direta com passagem pelos Polos I e II',
+        meta: ['Chegada: 08:52', 'Total: €3,60', 'A horas ✓'],
+      },
+      outcomes: {
+        accept: {
+          icon: '🚌',
+          title: 'Ligação confirmada!',
+          sub: 'A linha 34 foi selecionada com sucesso.',
+          rows: [
+            ['Linha', '34'],
+            ['Percurso', 'Santa Clara → Polos I/II'],
+            ['Chegada est.', '08:52'],
+            ['Custo total', '€3,60'],
+            ['Pagamento', 'Passe/Cartão'],
+          ],
+          savings: 'Ligação direta aos dois polos universitários.',
+          action: 'Explorar outro fluxo →',
+        },
+      },
+    },
+  };
+
+  function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  function setRow(prefix, index, label, value) {
+    setText(prefix + 'Row' + index + 'Label', label || '');
+    setText(prefix + 'Row' + index + 'Value', value || '');
+  }
+
+  async function renderPlannerRoutes() {
+    const options = document.getElementById('routeOptions');
+    const noteElement = document.getElementById('routeOptionsNote');
+    const origin = document.getElementById('originInput')?.value || 'Eiras, Coimbra';
+    const destination = document.getElementById('destinationInput')?.value || 'Universidade de Coimbra - Polo II';
+    const arrival = document.getElementById('arrivalInput')?.value || '09:00';
+    const catalog = await getTransitCatalog();
+
+    const routes = buildPlannerRoutes(origin, destination, arrival, catalog);
+    const preferred = routes.find(route => route.flow === currentFlow) || routes[0];
+    currentFlow = preferred.flow;
+
+    const routeMarkup = routes.map(route => `
+      <button type="button" class="route-card route-button ${route.flow === currentFlow ? 'selected' : ''}" data-flow="${route.flow}" data-route-key="${route.key}" onclick="selectFlow('${route.flow}')">
+        <div class="route-card-top">
+          <span class="route-name">${escapeHtml(route.name)}</span>
+          <span class="confidence-badge ${route.badgeClass}">${route.badge}</span>
+        </div>
+        <div class="route-detail">${escapeHtml(route.detail)}</div>
+      </button>
+    `).join('');
+
+    if (options) {
+      options.classList.remove('is-hidden');
+      options.innerHTML = routeMarkup;
+      const note = document.createElement('div');
+      note.className = 'flow-note';
+      note.textContent = `Resultados da pesquisa: ${origin} → ${destination} às ${arrival}. Fonte: ${catalog.source || 'catalogo local'} em coimbra_transit_data.json.`;
+      options.appendChild(note);
+      document.querySelectorAll('.route-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.flow === currentFlow);
+      });
+    }
+    if (noteElement) noteElement.classList.remove('is-hidden');
+  }
+
+  function renderScreen(screenNumber) {
+    const flow = flows[currentFlow];
+    document.querySelectorAll('.route-card').forEach(card => {
+      card.classList.toggle('selected', card.dataset.flow === currentFlow);
+    });
+
+    if (screenNumber === 2) {
+      setText('screen2Mode', flow.mode);
+      setText('screen2MapLabel', flow.mapLabel);
+      setText('screen2ProgressLabel', flow.progressLabel);
+      setText('screen2ProgressLeft', flow.progressLeft);
+      setText('screen2ProgressRight', flow.progressRight);
+      setText('screen2Status', flow.status);
+      setText('screen2Action', flow.action2);
+    }
+
+    if (screenNumber === 3) {
+      setText('screen3AlertTitle', flow.alertTitle);
+      setText('screen3AlertText', flow.alertText);
+      setText('screen3AltLabel', flow.altLabel);
+      setText('screen3AltTitle', flow.altTitle);
+      flow.altRows.forEach((row, index) => {
+        setRow('screen3Alt', index + 1, row[0], row[1]);
+      });
+      for (let index = flow.altRows.length + 1; index <= 4; index += 1) {
+        setRow('screen3Alt', index, '', '');
+      }
+      setText('screen3Action', flow.action3);
+    }
+
+    if (screenNumber === 4) {
+      setText('screen4Prompt', flow.prompt);
+      setText('screen4WaitTitle', flow.wait.title);
+      setText('screen4WaitSub', flow.wait.sub);
+      setText('screen4WaitMeta1', flow.wait.meta[0]);
+      setText('screen4WaitMeta2', flow.wait.meta[1]);
+      setText('screen4WaitMeta3', flow.wait.meta[2]);
+      setText('screen4AcceptTitle', flow.accept.title);
+      setText('screen4AcceptSub', flow.accept.sub);
+      setText('screen4AcceptMeta1', flow.accept.meta[0]);
+      setText('screen4AcceptMeta2', flow.accept.meta[1]);
+      setText('screen4AcceptMeta3', flow.accept.meta[2]);
+      setText('screen4Hint', currentFlow === 'tvde' ? 'A opção de voltar reabre o comparador de meios.' : 'Toque numa opção para selecionar');
+    }
+
+    if (screenNumber === 5) {
+      const outcome = flow.outcomes[currentOutcome] || flow.outcomes.accept;
+      setText('screen5Icon', outcome.icon);
+      setText('screen5Title', outcome.title);
+      setText('screen5Sub', outcome.sub);
+      outcome.rows.forEach((row, index) => {
+        setRow('screen5', index + 1, row[0], row[1]);
+      });
+      for (let index = outcome.rows.length + 1; index <= 5; index += 1) {
+        setRow('screen5', index, '', '');
+      }
+      setText('screen5Savings', outcome.savings);
+      setText('screen5Action', outcome.action);
+    }
+  }
+
+  function selectFlow(flowKey) {
+    currentFlow = flowKey;
+    currentOutcome = 'accept';
+    goTo(2);
+  }
+
+  function chooseOutcome(outcome) {
+    currentOutcome = outcome;
+    if (currentFlow === 'tvde' && outcome === 'wait') {
+      goTo(1);
+      return;
+    }
+    goTo(5);
+  }
+
+  function restartDemo() {
+    currentFlow = 'bus';
+    currentOutcome = 'accept';
+    goTo(1);
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + n).classList.add('active');
+    document.getElementById('screenTitle').textContent = titles[n - 1];
+    document.getElementById('screenCounter').textContent = n + ' / ' + totalScreens;
+    document.getElementById('backBtn').style.display = n > 1 ? 'block' : 'none';
+    currentScreen = n;
+    renderScreen(n);
+  }
+
+  function goBack() {
+    if (currentScreen > 1) goTo(currentScreen - 1);
+  }
+
+  renderScreen(1);
+</script>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body><wordtune-app-toolbar data-wxt-shadow-root="" style="direction: ltr;"></wordtune-app-toolbar><wordtune-spices-nudge data-wxt-shadow-root="" style="direction: ltr;"></wordtune-spices-nudge><wordtune-read-toolbar data-wxt-shadow-root="" style="position: fixed; z-index: 2147483647; display: block; top: 100px; right: 20px; left: auto; pointer-events: auto; width: auto; height: auto;"></wordtune-read-toolbar><wordtune-cards data-wxt-shadow-root="" style="direction: ltr;"></wordtune-cards><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>

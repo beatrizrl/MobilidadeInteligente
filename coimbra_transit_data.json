@@ -1,0 +1,71 @@
+{
+  "source": "SMTUC - dados simulados para demonstracao",
+  "lastUpdated": "2026-05-14",
+  "lines": [
+    {
+      "id": "5C",
+      "flow": "bus",
+      "label": "Autocarro",
+      "serves": ["polo2"],
+      "stops": ["Celas", "Polo II", "Universidade de Coimbra"],
+      "baseDurationMin": 33,
+      "peakExtraMin": 7,
+      "walkMin": 0,
+      "price": 1.6,
+      "badgeOffPeak": "● Fiavel",
+      "badgePeak": "◉ Incerto"
+    },
+    {
+      "id": "7",
+      "flow": "multimodal",
+      "label": "Percurso multimodal",
+      "serves": ["polo1"],
+      "stops": ["Solum", "Polo I", "Alta", "Universidade de Coimbra"],
+      "baseDurationMin": 30,
+      "peakExtraMin": 6,
+      "walkMin": 8,
+      "price": 1.6,
+      "badgeOffPeak": "◉ Equilibrado",
+      "badgePeak": "◉ Equilibrado"
+    },
+    {
+      "id": "34",
+      "flow": "tvde",
+      "label": "Ligacao direta",
+      "serves": ["polo1", "polo2"],
+      "stops": ["Eixo Central", "Polo I", "Polo II", "Universidade de Coimbra"],
+      "baseDurationMin": 22,
+      "peakExtraMin": 6,
+      "walkMin": 0,
+      "price": 1.6,
+      "badgeOffPeak": "● Direto",
+      "badgePeak": "◉ Prioritario"
+    },
+    {
+      "id": "103",
+      "flow": "bus",
+      "label": "Autocarro",
+      "serves": ["polo1"],
+      "stops": ["Baixa", "Sereia", "Polo I", "Universidade de Coimbra"],
+      "baseDurationMin": 27,
+      "peakExtraMin": 8,
+      "walkMin": 0,
+      "price": 1.6,
+      "badgeOffPeak": "● Fiavel",
+      "badgePeak": "◉ Incerto"
+    },
+    {
+      "id": "204",
+      "flow": "multimodal",
+      "label": "Ligacao de bairro",
+      "serves": ["polo2"],
+      "stops": ["Santa Clara", "Arcos do Jardim", "Polo II", "Universidade de Coimbra"],
+      "baseDurationMin": 31,
+      "peakExtraMin": 7,
+      "walkMin": 5,
+      "price": 1.6,
+      "badgeOffPeak": "◉ Equilibrado",
+      "badgePeak": "◉ Equilibrado"
+    }
+  ]
+}
